@@ -853,7 +853,7 @@
           const axPrev = startX + (targetX - startX) * (t - 0.04);
           const ayPrev = startY + (elbowY - startY) * (t - 0.04);
           createEl("line", {
-            x1: axPrev, y1: ayPrev, x2: ax, y2: ay,
+            x1: ax, y1: ay, x2: axPrev, y2: ayPrev,
             stroke: COL_DARK, "stroke-width": 1.1, "marker-end": "url(#arrowHead)",
           }, g);
         }
