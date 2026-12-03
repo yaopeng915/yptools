@@ -578,7 +578,7 @@
       </div>
     </div>
 
-    <div class="hud-bar">
+    <div class="hud-bar hidden">
       <div class="hud-inner">
         <div class="hud-main" id="hudMain">
           <span class="hud-pill pill-idle">待命</span>
@@ -1101,6 +1101,7 @@
       }
     }
     chkShowHud.addEventListener("change", updateHudVisibility);
+    updateHudVisibility();
 
     // --- 2. Initial Announcement Modal Controls ---
     function closeNoticeModal() {
