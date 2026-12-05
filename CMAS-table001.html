@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CMAS 空氣與高氧32% 潛水時間與潛後餘氮等級表_十字查表</title>
+  <title>CMAS 空氣與高氧32%／36% 潛水時間與潛後餘氮等級表_十字查表</title>
   <style>
     :root {
       --navy: #1b365d;
@@ -47,6 +47,10 @@
       background: #123c34;
     }
 
+    .topbar.mode-n36 {
+      background: #3b264d;
+    }
+
     .topbar-inner {
       max-width: 1400px;
       margin: 0 auto;
@@ -81,6 +85,11 @@
       color: #ffffff;
     }
 
+    .topbar.mode-n36 .brand-badge {
+      background: #d97706;
+      color: #ffffff;
+    }
+
     .brand h1 {
       font-size: 15.5px;
       font-weight: 700;
@@ -104,47 +113,52 @@
       gap: 2px;
     }
 
-    /* Table Switcher Pill Group */
+    /* Compact Table Switcher Dropdown */
     .table-switcher {
       display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      border-radius: 8px;
-      padding: 2px;
-      gap: 3px;
+      position: relative;
     }
 
-    .btn-tab {
+    .table-select {
       appearance: none;
-      border: none;
-      background: transparent;
-      color: #e2e8f0;
+      -webkit-appearance: none;
+      -moz-appearance: none;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 6px;
+      padding: 5px 26px 5px 11px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
       cursor: pointer;
+      outline: none;
       transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
-      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.22);
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      background-size: 10px 6px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230f172a' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
 
-    .btn-tab:hover {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-    }
-
-    .btn-tab.active-air {
-      background: #38bdf8;
+    .table-select.mode-air {
+      background-color: #38bdf8;
       color: #0c2340;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.22);
     }
 
-    .btn-tab.active-n32 {
-      background: #4ade80;
+    .table-select.mode-n32 {
+      background-color: #4ade80;
       color: #06381c;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.22);
+    }
+
+    .table-select.mode-n36 {
+      background-color: #fbbf24;
+      color: #451a03;
+    }
+
+    .table-select option {
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
     }
 
     .btn {
@@ -406,27 +420,32 @@
       stroke-width: 2.6;
     }
 
-    /* Nitrox 32% independent light-blue crosshair highlight */
-    #n32ChartCard .hl-band {
+    /* Nitrox 32% & 36% independent light-blue crosshair highlight */
+    #n32ChartCard .hl-band,
+    #n36ChartCard .hl-band {
       fill: #60a5fa;
       fill-opacity: var(--hl-opacity);
     }
 
-    #n32ChartCard .hl-link {
+    #n32ChartCard .hl-link,
+    #n36ChartCard .hl-link {
       fill: #93c5fd;
       fill-opacity: calc(var(--hl-opacity) * 0.65);
     }
 
-    #n32ChartCard .hl-cell {
+    #n32ChartCard .hl-cell,
+    #n36ChartCard .hl-cell {
       fill: #38bdf8;
       fill-opacity: min(0.82, calc(var(--hl-opacity) + 0.2));
     }
 
-    #n32ChartCard .hl-outline {
+    #n32ChartCard .hl-outline,
+    #n36ChartCard .hl-outline {
       stroke: #0284c7;
     }
 
-    #n32ChartCard .hl-outline.pinned {
+    #n32ChartCard .hl-outline.pinned,
+    #n36ChartCard .hl-outline.pinned {
       stroke: #1d4ed8;
     }
 
@@ -582,7 +601,7 @@
           真理大學潛水俱樂部製作，本頁面僅使用於教學用途。
         </div>
         <div class="modal-sub-text">
-          本系統內建 CMAS 空氣潛水時間與潛後餘氮等級表（美國海軍減壓表）與高氧 32% 無減壓潛水表，提供獨立切換、向量無損縮放與互動十字查表功能。實際潛水請務必遵守合格教練指導、潛水電腦錶與保守減壓規範。
+          本系統內建 CMAS 空氣潛水時間與潛後餘氮等級表（美國海軍減壓表）、高氧 32% 與高氧 36% 無減壓潛水表，提供三表獨立切換、向量無損縮放與互動十字查表功能。實際潛水請務必遵守合格教練指導、潛水電腦錶與保守減壓規範。
         </div>
       </div>
 
@@ -603,10 +622,13 @@
         <h1 id="brandTitle">空氣潛水時間與潛後餘氮等級表</h1>
       </div>
       <div class="controls">
-        <!-- Independent Table Switcher (Air vs EAN32) -->
-        <div class="table-switcher" role="tablist" aria-label="減壓表切換">
-          <button class="btn-tab active-air" id="btnTabAir" role="tab" aria-selected="true" title="切換至 CMAS 空氣潛水時間與潛後餘氮等級表">空氣潛水表</button>
-          <button class="btn-tab" id="btnTabN32" role="tab" aria-selected="false" title="切換至高氧 32% 無減壓潛水表（32% 氧 / 68% 氮）">高氧 32%</button>
+        <!-- Independent Table Switcher Dropdown (Air / EAN32 / EAN36) -->
+        <div class="table-switcher" title="切換空氣潛水表、高氧 32% 或高氧 36% 減壓表">
+          <select class="table-select mode-air" id="selTableMode" aria-label="減壓表切換">
+            <option value="air">空氣潛水表</option>
+            <option value="n32">高氧 32%</option>
+            <option value="n36">高氧 36%</option>
+          </select>
         </div>
 
         <!-- Preset Zoom Buttons -->
@@ -673,7 +695,7 @@
 
   <main class="stage-wrap" id="stageWrap">
     <!-- ==================== 1. AIR DIVE TABLE CARD (Original v9) ==================== -->
-    <div class="chart-card" id="airChartCard" role="tabpanel" aria-labelledby="btnTabAir">
+    <div class="chart-card" id="airChartCard" aria-label="空氣潛水表">
       <img
         class="chart-img"
         id="airChartImg"
@@ -700,7 +722,7 @@
     </div>
 
     <!-- ==================== 2. NITROX 32% DIVE TABLE CARD (New) ==================== -->
-    <div class="chart-card is-hidden" id="n32ChartCard" role="tabpanel" aria-labelledby="btnTabN32">
+    <div class="chart-card is-hidden" id="n32ChartCard" aria-label="高氧 32% 無減壓潛水表">
       <svg
         class="chart-svg"
         id="n32ChartSvg"
@@ -718,6 +740,26 @@
         <g id="n32LayerOutline"></g>
       </svg>
     </div>
+
+    <!-- ==================== 3. NITROX 36% DIVE TABLE CARD (New) ==================== -->
+    <div class="chart-card is-hidden" id="n36ChartCard" aria-label="高氧 36% 無減壓潛水表">
+      <svg
+        class="chart-svg"
+        id="n36ChartSvg"
+        viewBox="0 0 960 736"
+        preserveAspectRatio="xMidYMid meet"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <marker id="n36ArrowBlue" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,1 L9,5 L0,9 L2.2,5 Z" fill="#2c3e75" />
+          </marker>
+        </defs>
+        <g id="n36LayerVector" class="layer-vector"></g>
+        <g id="n36LayerHighlight" class="hl-multiply"></g>
+        <g id="n36LayerOutline"></g>
+      </svg>
+    </div>
   </main>
 
   <footer class="footer" id="pageFooter">
@@ -729,6 +771,7 @@
     // DATA DEFINITIONS (Completely Isolated: AIR_DATA vs N32_DATA)
     // =========================================================================
     const AIR_DATA = {"coords": {"width": 724, "height": 1024, "t1_v": [319, 342, 365, 384, 405, 426, 446, 467, 487, 508, 529, 549, 570, 590, 611, 632, 652, 673, 693], "t1_h": [242, 264, 285, 306, 326, 346, 367, 388, 409, 429, 450, 470, 490], "az_top": 503, "az_bottom": 549, "t2_v": [365, 384, 405, 426, 446, 467, 487, 508, 528, 549, 569, 590, 610, 631, 651, 671, 692], "t2_h": [549, 569, 590, 610, 631, 651, 672, 693, 713, 733, 753, 773, 794, 814, 835, 853, 874], "t3_v": [59, 78, 97, 116, 134, 152, 171, 189, 208, 226, 244, 263, 282], "t3_grp_right": 313, "t3_hdr_top": 521, "t3_h": [549, 569, 589, 610, 631, 651, 672, 693, 713, 733, 754, 774, 794, 814, 834, 853, 874]}, "groups": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "Z"], "depths": [[12.2, 40], [13.7, 45], [15.2, 50], [16.8, 55], [18.3, 60], [21.3, 70], [24.4, 80], [27.4, 90], [30.5, 100], [33.5, 110], [36.6, 120], [39.6, 130]], "table1": [[["ndl", 12], ["ndl", 20], ["ndl", 27], ["ndl", 36], ["ndl", 44], ["ndl", 53], ["ndl", 63], ["ndl", 73], ["ndl", 84], ["ndl", 95], ["ndl", 108], ["ndl", 121], ["ndl", 135], ["ndl", 151], ["max_ndl", 163], ["deco", 180, 14]], [["ndl", 11], ["ndl", 17], ["ndl", 24], ["ndl", 31], ["ndl", 39], ["ndl", 46], ["ndl", 55], ["ndl", 63], ["ndl", 72], ["ndl", 82], ["ndl", 92], ["ndl", 102], ["ndl", 114], ["max_ndl", 125], ["deco", 130, 2], ["deco", 150, 25]], [["ndl", 9], ["ndl", 15], ["ndl", 21], ["ndl", 28], ["ndl", 34], ["ndl", 41], ["ndl", 48], ["ndl", 56], ["ndl", 63], ["ndl", 71], ["ndl", 80], ["ndl", 89], ["max_ndl", 92], ["deco", 100, 4], ["deco", 110, 8], ["deco", 130, 34]], [["ndl", 8], ["ndl", 14], ["ndl", 19], ["ndl", 25], ["ndl", 31], ["ndl", 37], ["ndl", 43], ["ndl", 50], ["ndl", 56], ["ndl", 63], ["ndl", 71], ["max_ndl", 74], ["deco", 80, 4], ["deco", 90, 10], ["deco", 100, 17], null], [["ndl", 7], ["ndl", 12], ["ndl", 17], ["ndl", 22], ["ndl", 28], ["ndl", 33], ["ndl", 39], ["ndl", 45], ["ndl", 51], ["ndl", 57], ["max_ndl", 60], ["deco", 65, 2], null, ["deco", 80, 14], ["deco", 90, 23], null], [["ndl", 6], ["ndl", 10], ["ndl", 14], ["ndl", 19], ["ndl", 23], ["ndl", 28], ["ndl", 32], ["ndl", 37], ["ndl", 42], ["ndl", 47], ["max_ndl", 48], ["deco", 55, 9], ["deco", 60, 14], ["deco", 70, 24], null, null], [["ndl", 5], ["ndl", 9], ["ndl", 12], ["ndl", 16], ["ndl", 20], ["ndl", 24], ["ndl", 28], ["ndl", 32], ["ndl", 36], ["max_ndl", 39], ["deco", 45, 10], null, ["deco", 50, 17], ["deco", 60, 30], null, null], [["ndl", 4], ["ndl", 7], ["ndl", 11], ["ndl", 14], ["ndl", 17], ["ndl", 21], ["ndl", 24], ["ndl", 28], ["max_ndl", 30], ["deco", 35, 4], null, ["deco", 40, 14], ["deco", 45, 23], null, null, null], [["ndl", 4], ["ndl", 6], ["ndl", 9], ["ndl", 12], ["ndl", 15], ["ndl", 18], ["ndl", 21], ["max_ndl", 25], null, ["deco", 30, 3], null, ["deco", 35, 15], ["deco", 40, 26], null, null, null], [["ndl", 3], ["ndl", 6], ["ndl", 8], ["ndl", 11], ["ndl", 14], ["ndl", 16], ["ndl", 19], ["max_ndl", 20], ["deco", 25, 3], null, ["deco", 30, 14], null, ["deco", 35, 27], null, null, null], [["ndl", 3], ["ndl", 5], ["ndl", 7], ["ndl", 10], ["ndl", 12], ["max_ndl", 15], null, ["deco", 20, 2], null, ["deco", 25, 8], null, ["deco", 30, 24], null, null, null, null], [["ndl", 2], ["ndl", 4], ["ndl", 6], ["ndl", 9], ["max_ndl", 10], null, ["deco", 15, 1], null, ["deco", 20, 4], null, ["deco", 25, 17], null, null, null, null, null]], "table2": [[["2:20", ":10"], ["3:36", "1:17"], ["4:31", "2:12"], ["5:23", "3:04"], ["6:15", "3:56"], ["7:08", "4:48"], ["8:00", "5:41"], ["8:52", "6:33"], ["9:44", "7:25"], ["10:36", "8:17"], ["11:29", "9:10"], ["12:21", "10:02"], ["13:13", "10:54"], ["14:05", "11:46"], ["14:58", "12:38"], ["15:50", "13:31"]], [null, ["1:16", ":10"], ["2:11", ":56"], ["3:03", "1:48"], ["3:55", "2:40"], ["4:47", "3:32"], ["5:40", "4:24"], ["6:32", "5:17"], ["7:24", "6:09"], ["8:16", "7:01"], ["9:09", "7:53"], ["10:01", "8:45"], ["10:53", "9:38"], ["11:45", "10:30"], ["12:37", "11:22"], ["13:30", "12:14"]], [null, null, [":55", ":10"], ["1:47", ":53"], ["2:39", "1:45"], ["3:31", "2:38"], ["4:23", "3:30"], ["5:16", "4:22"], ["6:08", "5:14"], ["7:00", "6:07"], ["7:52", "6:59"], ["8:44", "7:51"], ["9:37", "8:43"], ["10:29", "9:35"], ["11:21", "10:28"], ["12:13", "11:20"]], [null, null, null, [":52", ":10"], ["1:44", ":53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"], ["8:42", "7:51"], ["9:34", "8:43"], ["10:27", "9:35"], ["11:19", "10:28"]], [null, null, null, null, [":52", ":10"], ["1:44", ":53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"], ["8:42", "7:51"], ["9:34", "8:43"], ["10:27", "9:35"]], [null, null, null, null, null, [":52", ":10"], ["1:44", ":53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"], ["8:42", "7:51"], ["9:34", "8:43"]], [null, null, null, null, null, null, [":52", ":10"], ["1:44", ":53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"], ["8:42", "7:51"]], [null, null, null, null, null, null, null, [":52", ":10"], ["1:44", ":53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"]], [null, null, null, null, null, null, null, null, [":52", ":10"], ["1:44", ":53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"]], [null, null, null, null, null, null, null, null, null, [":52", ":10"], ["1:44", ":53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"]], [null, null, null, null, null, null, null, null, null, null, [":52", ":10"], ["1:44", ":53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"]], [null, null, null, null, null, null, null, null, null, null, null, [":52", ":10"], ["1:44", ":53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"]], [null, null, null, null, null, null, null, null, null, null, null, null, [":52", ":10"], ["1:44", ":53"], ["2:37", "1:45"], ["3:29", "2:38"]], [null, null, null, null, null, null, null, null, null, null, null, null, null, [":52", ":10"], ["1:44", ":53"], ["2:37", "1:45"]], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, [":52", ":10"], ["1:44", ":53"]], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, [":52", ":10"]]], "table3": [[[13, 150], [12, 113], [11, 81], [10, 64], [9, 51], [8, 40], [7, 32], [6, 24], [5, 20], [5, 15], [5, 10], [4, 6]], [[21, 142], [18, 107], [17, 75], [15, 59], [14, 46], [12, 36], [10, 29], [9, 21], [8, 17], [8, 12], [7, 8], [6, 4]], [[29, 134], [25, 100], [23, 69], [20, 54], [19, 41], [16, 32], [14, 25], [12, 18], [11, 14], [10, 10], [9, 6], [9, 1]], [[37, 126], [32, 93], [29, 63], [26, 48], [24, 36], [20, 28], [18, 21], [16, 14], [14, 11], [13, 7], [12, 3], null], [[45, 118], [40, 85], [35, 57], [32, 42], [29, 31], [25, 23], [22, 17], [19, 11], [17, 8], [16, 4], [14, 1], null], [[55, 108], [48, 77], [42, 50], [38, 36], [35, 25], [29, 19], [25, 14], [22, 8], [20, 5], [18, 2], null, null], [[64, 99], [56, 69], [49, 43], [44, 30], [40, 20], [34, 14], [29, 10], [26, 4], [23, 2], null, null, null], [[74, 89], [64, 61], [57, 35], [51, 23], [46, 14], [39, 9], [33, 6], [29, 1], null, null, null, null], [[85, 78], [73, 52], [65, 27], [58, 16], [52, 8], [44, 4], [38, 1], null, null, null, null, null], [[97, 66], [83, 42], [73, 19], [65, 9], [58, 2], null, null, null, null, null, null, null], [[109, 54], [93, 32], [81, 11], [72, 2], null, null, null, null, null, null, null, null], [[122, 41], [104, 21], [90, 2], null, null, null, null, null, null, null, null, null], [[136, 27], [115, 10], null, null, null, null, null, null, null, null, null, null], [[152, 11], null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null]], "emblemPath": "M144.2,49.5L141.0,51.5L137.2,58.2L128.5,60.8L142.8,70.8L143.5,73.8L139.8,77.5L143.2,76.2L135.2,83.8L126.5,88.5L127.0,84.2L125.2,81.8L125.5,85.8L123.5,88.2L125.2,89.5L121.0,94.5L120.8,88.2L125.0,78.8L134.8,80.2L139.2,77.8L130.5,79.0L126.2,76.8L127.5,65.2L125.5,60.8L120.5,56.8L119.0,58.8L120.8,62.0L118.2,64.8L121.5,64.2L121.8,67.0L119.2,70.5L116.0,70.8L113.2,68.2L112.8,64.5L116.2,64.0L113.8,61.8L115.8,58.5L114.0,56.8L107.0,64.8L108.5,76.8L103.8,79.0L95.5,77.8L91.5,74.2L91.8,71.0L106.2,60.8L97.2,58.0L93.5,51.2L90.2,50.0L89.0,66.2L84.2,73.0L79.2,90.5L79.8,103.0L83.0,110.2L88.2,116.0L112.0,128.2L117.2,133.0L123.8,127.5L146.2,116.2L154.8,103.8L155.0,88.2L150.0,72.2L144.8,62.8Z M116.2,116.8L116.8,117.2L116.8,118.0L116.0,119.0L115.8,117.8Z M146.0,77.2L146.8,78.2L147.2,80.2L147.0,87.5L146.0,90.8L145.8,92.8L145.0,94.5L142.5,98.2L139.0,101.2L135.5,102.8L129.8,103.5L127.8,103.0L125.8,102.0L124.0,100.0L123.5,98.2L123.5,95.8L124.2,94.0L126.5,91.0L128.0,89.8L135.8,85.0L140.2,81.2L143.8,77.5L144.8,77.0Z M88.8,77.2L90.0,77.0L91.0,77.5L93.8,80.8L95.0,81.5L96.8,83.2L108.5,91.2L110.5,94.5L111.2,97.2L111.0,98.8L110.0,100.8L108.8,102.0L106.8,103.0L105.5,103.0L105.2,103.2L102.5,103.2L102.2,103.0L99.2,102.8L97.0,102.0L93.5,99.8L91.2,97.2L89.2,93.5L88.8,91.0L87.8,88.2L87.5,82.5L87.2,82.0L87.5,81.8L87.5,79.2L88.0,78.0Z M91.0,75.8L91.2,75.5L92.5,76.0L93.2,77.0L95.2,77.8L96.5,79.0L100.2,80.2L104.5,80.0L107.2,79.0L108.0,79.0L108.8,78.5L109.5,78.5L110.5,79.5L112.8,84.5L114.0,89.2L114.0,93.8L113.2,94.2L112.2,92.5L109.8,89.5L110.0,89.0L111.0,88.8L111.0,88.2L109.8,87.2L109.0,85.8L109.8,82.0L109.0,82.0L108.0,83.2L107.5,85.5L108.0,87.8L107.2,88.0L104.5,86.8L103.8,86.0L102.8,85.8L100.5,84.0L98.5,83.0L93.8,78.8L92.5,77.2L91.8,77.0Z M144.8,75.2L143.8,76.0L143.0,75.8L144.0,74.8Z M119.0,72.0L120.2,73.5L120.2,77.5L118.8,84.5L118.2,90.2L118.5,103.0L119.2,104.0L119.8,103.8L120.2,99.5L120.8,99.0L122.8,102.2L125.8,104.2L126.8,105.5L125.0,106.0L124.0,107.8L122.5,109.0L122.0,111.8L120.2,112.2L120.2,114.2L118.8,113.0L118.2,114.5L116.5,115.2L116.0,112.8L115.2,112.8L114.8,114.2L114.2,114.5L114.0,112.5L112.2,111.5L111.8,108.8L110.2,108.0L109.8,106.2L108.0,105.8L107.8,105.2L110.5,103.2L113.8,99.2L114.5,100.5L114.8,103.5L115.8,103.8L116.0,103.2L116.0,85.0L114.2,76.2L114.2,73.8L115.8,72.0Z"};
+    const N36_DATA = {"coords": {"width": 960, "height": 736, "t1_v": [456, 490, 524, 554, 576, 598, 620, 642, 664, 686, 708, 730, 752, 774, 796, 818, 840, 862, 884, 906], "t1_h": [104, 126, 148, 170, 192, 214, 236, 258, 280, 302, 324], "az_top": 324, "az_bottom": 420, "t2_v": [554, 576, 598, 620, 642, 664, 686, 708, 730, 752, 774, 796, 818, 840, 862, 884, 906], "t2_h": [420, 438, 456, 474, 492, 510, 528, 546, 564, 582, 600, 618, 636, 654, 672, 690, 708], "t3_v": [128, 150, 172, 194, 216, 238, 260, 282, 304, 326, 348], "t3_grp_right": 380, "t3_hdr_top": 370, "t3_h": [420, 438, 456, 474, 492, 510, 528, 546, 564, 582, 600, 618, 636, 654, 672, 690, 708]}, "groups": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "Z"], "depths": [[0.8, 12.3, 40, false], [0.85, 13.8, 45, false], [0.91, 15.3, 50, false], [0.96, 16.9, 55, false], [1.01, 18.4, 60, false], [1.12, 21.4, 70, false], [1.23, 24.5, 80, false], [1.34, 27.6, 90, false], [1.45, 30.6, 100, true], [1.56, 33.7, 110, true]], "table1": [[["ndl", 17], ["ndl", 27], ["ndl", 38], ["ndl", 50], ["ndl", 62], ["ndl", 76], ["ndl", 91], ["ndl", 107], ["ndl", 125], ["ndl", 145], ["ndl", 167], ["ndl", 193], ["ndl", 223], ["ndl", 260], ["ndl", 307], ["max_ndl", 371]], [["ndl", 17], ["ndl", 27], ["ndl", 38], ["ndl", 50], ["ndl", 62], ["ndl", 76], ["ndl", 91], ["ndl", 107], ["ndl", 125], ["ndl", 145], ["ndl", 167], ["ndl", 193], ["ndl", 223], ["ndl", 260], ["ndl", 307], ["max_ndl", 371]], [["ndl", 14], ["ndl", 23], ["ndl", 32], ["ndl", 42], ["ndl", 52], ["ndl", 63], ["ndl", 74], ["ndl", 87], ["ndl", 100], ["ndl", 115], ["ndl", 131], ["ndl", 148], ["ndl", 168], ["ndl", 190], ["ndl", 215], ["max_ndl", 232]], [["ndl", 12], ["ndl", 20], ["ndl", 27], ["ndl", 36], ["ndl", 44], ["ndl", 53], ["ndl", 63], ["ndl", 73], ["ndl", 84], ["ndl", 95], ["ndl", 108], ["ndl", 121], ["ndl", 135], ["ndl", 151], ["max_ndl", 163], ["deco", 180, 14]], [["ndl", 11], ["ndl", 17], ["ndl", 24], ["ndl", 31], ["ndl", 39], ["ndl", 46], ["ndl", 55], ["ndl", 63], ["ndl", 72], ["ndl", 82], ["ndl", 92], ["ndl", 102], ["ndl", 114], ["max_ndl", 125], ["deco", 130, 2], ["deco", 150, 25]], [["ndl", 9], ["ndl", 15], ["ndl", 21], ["ndl", 28], ["ndl", 34], ["ndl", 41], ["ndl", 48], ["ndl", 56], ["ndl", 63], ["ndl", 71], ["ndl", 80], ["ndl", 89], ["max_ndl", 92], ["deco", 100, 4], ["deco", 110, 8], null], [["ndl", 7], ["ndl", 12], ["ndl", 17], ["ndl", 22], ["ndl", 28], ["ndl", 33], ["ndl", 39], ["ndl", 45], ["ndl", 51], ["ndl", 57], ["max_ndl", 60], ["deco", 65, 2], null, ["deco", 80, 14], ["deco", 90, 23], null], [["ndl", 6], ["ndl", 10], ["ndl", 14], ["ndl", 19], ["ndl", 23], ["ndl", 28], ["ndl", 32], ["ndl", 37], ["ndl", 42], ["ndl", 47], ["max_ndl", 48], ["deco", 55, 9], ["deco", 60, 14], null, null, null], [["ndl", 5], ["ndl", 9], ["ndl", 12], ["ndl", 16], ["ndl", 20], ["ndl", 24], ["ndl", 28], ["ndl", 32], ["ndl", 36], ["max_ndl", 39], ["deco", 45, 10], null, ["deco", 50, 17], null, null, null], [["ndl", 4], ["ndl", 7], ["ndl", 11], ["ndl", 14], ["ndl", 17], ["ndl", 21], ["ndl", 24], ["ndl", 28], ["max_ndl", 30], ["deco", 35, 4], null, ["deco", 40, 14], null, null, null, null]], "table2": [[["2:20", "0:10"], ["3:36", "1:17"], ["4:31", "2:12"], ["5:23", "3:04"], ["6:15", "3:56"], ["7:08", "4:49"], ["8:00", "5:41"], ["8:52", "6:33"], ["9:44", "7:25"], ["10:36", "8:17"], ["11:29", "9:10"], ["12:21", "10:02"], ["13:13", "10:54"], ["14:05", "11:46"], ["14:58", "12:38"], ["15:50", "13:31"]], [null, ["1:16", "0:10"], ["2:11", "0:56"], ["3:03", "1:48"], ["3:55", "2:40"], ["4:48", "3:32"], ["5:40", "4:24"], ["6:32", "5:17"], ["7:24", "6:09"], ["8:16", "7:01"], ["9:09", "7:53"], ["10:01", "8:45"], ["10:53", "9:38"], ["11:45", "10:30"], ["12:37", "11:22"], ["13:30", "12:14"]], [null, null, ["0:55", "0:10"], ["1:47", "0:53"], ["2:39", "1:45"], ["3:31", "2:38"], ["4:23", "3:30"], ["5:16", "4:22"], ["6:08", "5:14"], ["7:00", "6:07"], ["7:52", "6:59"], ["8:44", "7:51"], ["9:37", "8:43"], ["10:29", "9:35"], ["11:21", "10:28"], ["12:13", "11:20"]], [null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"], ["8:42", "7:51"], ["9:34", "8:43"], ["10:27", "9:35"], ["11:19", "10:28"]], [null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"], ["8:42", "7:51"], ["9:34", "8:43"], ["10:27", "9:35"]], [null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"], ["8:42", "7:51"], ["9:34", "8:43"]], [null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"], ["8:42", "7:51"]], [null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"]], [null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"]], [null, null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"]], [null, null, null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"]], [null, null, null, null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"]], [null, null, null, null, null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"]], [null, null, null, null, null, null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"]], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"]], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, ["0:52", "0:10"]]], "table3": [[[18, 353], [18, 353], [15, 217], [13, 150], [12, 113], [11, 81], [9, 51], [8, 40], [7, 32], [6, 24]], [[28, 343], [28, 343], [24, 208], [21, 142], [18, 107], [17, 75], [14, 46], [12, 36], [10, 29], [9, 21]], [[39, 332], [39, 332], [33, 199], [29, 134], [25, 100], [23, 69], [19, 41], [16, 32], [14, 25], [12, 18]], [[51, 320], [51, 320], [43, 189], [37, 126], [32, 93], [29, 63], [24, 36], [20, 28], [18, 21], [16, 14]], [[63, 308], [63, 308], [53, 179], [45, 118], [40, 85], [35, 57], [29, 31], [25, 23], [22, 17], [19, 11]], [[77, 294], [77, 294], [64, 168], [55, 108], [48, 77], [42, 50], [35, 25], [29, 19], [25, 14], [22, 8]], [[92, 279], [92, 279], [75, 157], [64, 99], [56, 69], [49, 43], [40, 20], [34, 14], [29, 10], [26, 4]], [[108, 263], [108, 263], [88, 144], [74, 89], [64, 61], [57, 35], [46, 14], [39, 9], [33, 6], [29, 1]], [[126, 245], [126, 245], [101, 131], [85, 78], [73, 52], [65, 27], [52, 8], [44, 4], [38, 1], null], [[146, 225], [146, 225], [116, 116], [97, 66], [83, 42], [73, 19], [58, 2], null, null, null], [[168, 203], [168, 203], [132, 100], [109, 54], [93, 32], [81, 11], null, null, null, null], [[194, 177], [194, 177], [149, 83], [122, 41], [104, 21], [90, 2], null, null, null, null], [[224, 147], [224, 147], [169, 63], [136, 27], [115, 10], null, null, null, null, null], [[261, 110], [261, 110], [191, 41], [152, 11], null, null, null, null, null, null], [[308, 63], [308, 63], [216, 16], null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null]]};
     const N32_DATA = {"coords": {"width": 960, "height": 736, "t1_v": [456, 490, 524, 554, 576, 598, 620, 642, 664, 686, 708, 730, 752, 774, 796, 818, 840, 862, 884, 906], "t1_h": [104, 125, 146, 167, 188, 209, 230, 251, 272, 293, 314, 335, 356], "az_top": 356, "az_bottom": 420, "t2_v": [554, 576, 598, 620, 642, 664, 686, 708, 730, 752, 774, 796, 818, 840, 862, 884, 906], "t2_h": [420, 438, 456, 474, 492, 510, 528, 546, 564, 582, 600, 618, 636, 654, 672, 690, 708], "t3_v": [128, 149, 170, 191, 212, 233, 254, 275, 296, 317, 338, 359, 380], "t3_grp_right": 412, "t3_hdr_top": 370, "t3_h": [420, 438, 456, 474, 492, 510, 528, 546, 564, 582, 600, 618, 636, 654, 672, 690, 708]}, "groups": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "Z"], "depths": [[0.71, 12.3, 40, false], [0.76, 13.8, 45, false], [0.8, 15.3, 50, false], [0.85, 16.9, 55, false], [0.9, 18.4, 60, false], [1.0, 21.4, 70, false], [1.1, 24.5, 80, false], [1.19, 27.6, 90, false], [1.29, 30.6, 100, false], [1.39, 33.7, 110, false], [1.48, 36.8, 120, true], [1.58, 39.8, 130, true]], "table1": [[["ndl", 17], ["ndl", 27], ["ndl", 38], ["ndl", 50], ["ndl", 62], ["ndl", 76], ["ndl", 91], ["ndl", 107], ["ndl", 125], ["ndl", 145], ["ndl", 167], ["ndl", 193], ["ndl", 223], ["ndl", 260], ["ndl", 307], ["max_ndl", 371]], [["ndl", 14], ["ndl", 23], ["ndl", 32], ["ndl", 42], ["ndl", 52], ["ndl", 63], ["ndl", 74], ["ndl", 87], ["ndl", 100], ["ndl", 115], ["ndl", 131], ["ndl", 148], ["ndl", 168], ["ndl", 190], ["ndl", 215], ["max_ndl", 232]], [["ndl", 12], ["ndl", 20], ["ndl", 27], ["ndl", 36], ["ndl", 44], ["ndl", 53], ["ndl", 63], ["ndl", 73], ["ndl", 84], ["ndl", 95], ["ndl", 108], ["ndl", 121], ["ndl", 135], ["ndl", 151], ["max_ndl", 163], ["deco", 180, 14]], [["ndl", 11], ["ndl", 17], ["ndl", 24], ["ndl", 31], ["ndl", 39], ["ndl", 46], ["ndl", 55], ["ndl", 63], ["ndl", 72], ["ndl", 82], ["ndl", 92], ["ndl", 102], ["ndl", 114], ["max_ndl", 125], ["deco", 130, 2], ["deco", 150, 25]], [["ndl", 9], ["ndl", 15], ["ndl", 21], ["ndl", 28], ["ndl", 34], ["ndl", 41], ["ndl", 48], ["ndl", 56], ["ndl", 63], ["ndl", 71], ["ndl", 80], ["ndl", 89], ["max_ndl", 92], ["deco", 100, 4], ["deco", 110, 8], null], [["ndl", 7], ["ndl", 12], ["ndl", 17], ["ndl", 22], ["ndl", 28], ["ndl", 33], ["ndl", 39], ["ndl", 45], ["ndl", 51], ["ndl", 57], ["max_ndl", 60], ["deco", 65, 2], null, ["deco", 80, 14], ["deco", 90, 23], null], [["ndl", 6], ["ndl", 10], ["ndl", 14], ["ndl", 19], ["ndl", 23], ["ndl", 28], ["ndl", 32], ["ndl", 37], ["ndl", 42], ["ndl", 47], ["max_ndl", 48], ["deco", 55, 9], ["deco", 60, 14], null, null, null], [["ndl", 5], ["ndl", 9], ["ndl", 12], ["ndl", 16], ["ndl", 20], ["ndl", 24], ["ndl", 28], ["ndl", 32], ["ndl", 36], ["max_ndl", 39], ["deco", 45, 10], null, ["deco", 50, 17], null, null, null], [["ndl", 4], ["ndl", 7], ["ndl", 11], ["ndl", 14], ["ndl", 17], ["ndl", 21], ["ndl", 24], ["ndl", 28], ["max_ndl", 30], ["deco", 35, 4], null, ["deco", 40, 14], null, null, null, null], [["ndl", 4], ["ndl", 7], ["ndl", 11], ["ndl", 14], ["ndl", 17], ["ndl", 21], ["ndl", 24], ["ndl", 28], ["max_ndl", 30], ["deco", 35, 4], null, ["deco", 40, 14], null, null, null, null], [["ndl", 4], ["ndl", 6], ["ndl", 9], ["ndl", 12], ["ndl", 15], ["ndl", 18], ["ndl", 21], ["max_ndl", 25], null, ["deco", 30, 3], null, ["deco", 35, 15], null, null, null, null], [["ndl", 3], ["ndl", 6], ["ndl", 8], ["ndl", 11], ["ndl", 14], ["ndl", 16], ["ndl", 19], ["max_ndl", 20], ["deco", 25, 3], null, ["deco", 30, 14], null, null, null, null, null]], "table2": [[["2:20", "0:10"], ["3:36", "1:17"], ["4:31", "2:12"], ["5:23", "3:04"], ["6:15", "3:56"], ["7:08", "4:49"], ["8:00", "5:41"], ["8:52", "6:33"], ["9:44", "7:25"], ["10:36", "8:17"], ["11:29", "9:10"], ["12:21", "10:02"], ["13:13", "10:54"], ["14:05", "11:46"], ["14:58", "12:38"], ["15:50", "13:31"]], [null, ["1:16", "0:10"], ["2:11", "0:56"], ["3:03", "1:48"], ["3:55", "2:40"], ["4:48", "3:32"], ["5:40", "4:24"], ["6:32", "5:17"], ["7:24", "6:09"], ["8:16", "7:01"], ["9:09", "7:53"], ["10:01", "8:45"], ["10:53", "9:38"], ["11:45", "10:30"], ["12:37", "11:22"], ["13:30", "12:14"]], [null, null, ["0:55", "0:10"], ["1:47", "0:53"], ["2:39", "1:45"], ["3:31", "2:38"], ["4:23", "3:30"], ["5:16", "4:22"], ["6:08", "5:14"], ["7:00", "6:07"], ["7:52", "6:59"], ["8:44", "7:51"], ["9:37", "8:43"], ["10:29", "9:35"], ["11:21", "10:28"], ["12:13", "11:20"]], [null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"], ["8:42", "7:51"], ["9:34", "8:43"], ["10:27", "9:35"], ["11:19", "10:28"]], [null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"], ["8:42", "7:51"], ["9:34", "8:43"], ["10:27", "9:35"]], [null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"], ["8:42", "7:51"], ["9:34", "8:43"]], [null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"], ["8:42", "7:51"]], [null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"], ["7:50", "6:59"]], [null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"], ["6:58", "6:07"]], [null, null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"], ["6:06", "5:14"]], [null, null, null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"], ["5:13", "4:22"]], [null, null, null, null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"], ["4:21", "3:30"]], [null, null, null, null, null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"], ["3:29", "2:38"]], [null, null, null, null, null, null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"], ["2:37", "1:45"]], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, ["0:52", "0:10"], ["1:44", "0:53"]], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, ["0:52", "0:10"]]], "table3": [[[18, 353], [15, 217], [13, 150], [12, 113], [11, 81], [9, 51], [8, 40], [7, 32], [6, 24], [6, 24], [5, 20], [5, 15]], [[28, 343], [24, 208], [21, 142], [18, 107], [17, 75], [14, 46], [12, 36], [10, 29], [9, 21], [9, 21], [8, 17], [8, 12]], [[39, 332], [33, 199], [29, 134], [25, 100], [23, 69], [19, 41], [16, 32], [14, 25], [12, 18], [12, 18], [11, 14], [10, 10]], [[51, 320], [43, 189], [37, 126], [32, 93], [29, 63], [24, 36], [20, 28], [18, 21], [16, 14], [16, 14], [14, 11], [13, 7]], [[63, 308], [53, 179], [45, 118], [40, 85], [35, 57], [29, 31], [25, 23], [22, 17], [19, 11], [19, 11], [17, 8], [16, 4]], [[77, 294], [64, 168], [55, 108], [48, 77], [42, 50], [35, 25], [29, 19], [25, 14], [22, 8], [22, 8], [20, 5], [18, 2]], [[92, 279], [75, 157], [64, 99], [56, 69], [49, 43], [40, 20], [34, 14], [29, 10], [26, 4], [26, 4], [23, 2], null], [[108, 263], [88, 144], [74, 89], [64, 61], [57, 35], [46, 14], [39, 9], [33, 6], [29, 1], [29, 1], null, null], [[126, 245], [101, 131], [85, 78], [73, 52], [65, 27], [52, 8], [44, 4], [38, 1], null, null, null, null], [[146, 225], [116, 116], [97, 66], [83, 42], [73, 19], [58, 2], null, null, null, null, null, null], [[168, 203], [132, 100], [109, 54], [93, 32], [81, 11], null, null, null, null, null, null, null], [[194, 177], [149, 83], [122, 41], [104, 21], [90, 2], null, null, null, null, null, null, null], [[224, 147], [169, 63], [136, 27], [115, 10], null, null, null, null, null, null, null, null], [[261, 110], [191, 41], [152, 11], null, null, null, null, null, null, null, null, null], [[308, 63], [216, 16], null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null]]};
 
     const svgNS = "http://www.w3.org/2000/svg";
@@ -740,8 +783,7 @@
     const brandBadge = document.getElementById("brandBadge");
     const brandTitle = document.getElementById("brandTitle");
     const pageFooter = document.getElementById("pageFooter");
-    const btnTabAir = document.getElementById("btnTabAir");
-    const btnTabN32 = document.getElementById("btnTabN32");
+    const selTableMode = document.getElementById("selTableMode");
     const stageWrap = document.getElementById("stageWrap");
     const hudMain = document.getElementById("hudMain");
     const hudBar = document.getElementById("hudBar");
@@ -1680,10 +1722,463 @@
       return { id: "n32", C, card, svg, state, hitTest, renderHit };
     })();
 
+
+    // =========================================================================
+    // MODULE 3: NITROX 36% DIVE TABLE (100% Isolated from Air & N32, Exact N36.jpg)
+    // =========================================================================
+    const n36Module = (() => {
+      const C = N36_DATA.coords;
+      const GROUPS = N36_DATA.groups;
+      const DEPTHS = N36_DATA.depths;
+      const T1 = N36_DATA.table1;
+      const T2 = N36_DATA.table2;
+      const T3 = N36_DATA.table3;
+      const NUM_DEPTHS = DEPTHS.length; // 10
+
+      const card = document.getElementById("n36ChartCard");
+      const svg = document.getElementById("n36ChartSvg");
+      const layerVector = document.getElementById("n36LayerVector");
+      const layerHighlight = document.getElementById("n36LayerHighlight");
+      const layerOutline = document.getElementById("n36LayerOutline");
+
+      const COL_RED = "#e12d1d";
+      const COL_RED_TEXT = "#cf3a24";
+      const COL_MINT = "#cdebe8";
+      const COL_YELLOW = "#f7f036";
+      const COL_GRAY = "#7a746c";
+      const COL_DARK = "#111111";
+      const COL_BLUE_LINE = "#2c3e75";
+
+      const state = {
+        pinnedHit: null,
+        currentHit: null,
+        zoomPct: 100,
+        isFitMode: true,
+      };
+
+      function buildVector() {
+        const g = layerVector;
+        g.innerHTML = "";
+
+        createEl("rect", { x: 0, y: 0, width: C.width, height: C.height, fill: "#ffffff" }, g);
+
+        // --- TOP-LEFT HEADER & GRAPHICS ---
+        addText(g, 42, 46, "高氧36% 無減壓潛水表", {
+          font: FONT_ZH, size: 32, weight: "800", fill: COL_DARK, anchor: "start", letterSpacing: "0.8",
+        });
+        addText(g, 42, 79, "僅適用於36%氧及64%氮的混合氣", {
+          font: FONT_ZH, size: 17.5, weight: "700", fill: COL_RED_TEXT, anchor: "start", letterSpacing: "0.5",
+        });
+
+        // Warning Box
+        createEl("rect", { x: 44, y: 112, width: 196, height: 56, fill: "#ffffff", stroke: COL_DARK, "stroke-width": 1.7 }, g);
+        addText(g, 52, 125, "警告：即使嚴格遵守這些表格，", { font: FONT_ZH, size: 12.2, weight: "700", anchor: "start" });
+        addText(g, 52, 141, "也不能保證避免減壓，需保守", { font: FONT_ZH, size: 12.2, weight: "700", anchor: "start" });
+        addText(g, 52, 157, "的使用與遵守建議事項。", { font: FONT_ZH, size: 12.2, weight: "700", anchor: "start" });
+
+        // Formula Block
+        addText(g, 87, 199, "RNT", { font: FONT_NUM, size: 18, weight: "800", anchor: "end" });
+        addText(g, 95, 199, "餘氮時間", { font: FONT_ZH, size: 12.5, weight: "700", anchor: "start" });
+        addText(g, 87, 220, "+ABT", { font: FONT_NUM, size: 18, weight: "800", anchor: "end" });
+        addText(g, 95, 220, "滯底時間", { font: FONT_ZH, size: 12.5, weight: "700", anchor: "start" });
+        createEl("line", { x1: 35, y1: 232, x2: 146, y2: 232, stroke: COL_DARK, "stroke-width": 1.6 }, g);
+        addText(g, 87, 246, "ESDT", { font: FONT_NUM, size: 18, weight: "800", anchor: "end" });
+        addText(g, 95, 246, "有效的單一潛水時間", { font: FONT_ZH, size: 12.5, weight: "700", anchor: "start" });
+
+        // CMAS Vector Emblem + CMAS Serif Text
+        const embG = createEl("g", { transform: "translate(-22, 222) scale(0.84)" }, g);
+        createEl("path", { d: AIR_DATA.emblemPath, fill: "#091338", "fill-rule": "evenodd" }, embG);
+        addText(g, 76, 355, "CMAS", {
+          font: 'Georgia, "Times New Roman", serif', size: 22, weight: "700", fill: "#091338", letterSpacing: "1.2",
+        });
+
+        // --- TABLE 1 TOP HEADERS & LEGENDS ---
+        createEl("rect", { x: 602, y: 12, width: 19, height: 17, fill: COL_YELLOW, stroke: COL_DARK, "stroke-width": 1.1 }, g);
+        addText(g, 628, 21, "EXCEEDS NOAA 1.40 PO₂ LIMIT", { font: FONT_NUM, size: 8.2, weight: "700", anchor: "start" });
+
+        createEl("rect", { x: C.t1_v[0], y: 31, width: C.t1_v[1] - C.t1_v[0], height: 73, fill: "#ffffff", stroke: COL_DARK, "stroke-width": 1.1 }, g);
+        addText(g, (C.t1_v[0] + C.t1_v[1]) / 2, 68, "PO₂", { font: FONT_NUM, size: 10.5, weight: "800" });
+
+        createEl("rect", { x: C.t1_v[1], y: 14, width: C.t1_v[3] - C.t1_v[1], height: 55, fill: "#ffffff", stroke: COL_DARK, "stroke-width": 1.1 }, g);
+        addText(g, (C.t1_v[1] + C.t1_v[3]) / 2, 32, "START", { font: FONT_NUM, size: 9.5, weight: "800" });
+        addText(g, (C.t1_v[1] + C.t1_v[3]) / 2, 47, "DEPTH", { font: FONT_NUM, size: 9.5, weight: "800" });
+        createEl("rect", { x: C.t1_v[1], y: 69, width: C.t1_v[2] - C.t1_v[1], height: 35, fill: "#ffffff", stroke: COL_DARK, "stroke-width": 1.1 }, g);
+        createEl("rect", { x: C.t1_v[2], y: 69, width: C.t1_v[3] - C.t1_v[2], height: 35, fill: "#ffffff", stroke: COL_DARK, "stroke-width": 1.1 }, g);
+        addText(g, (C.t1_v[1] + C.t1_v[2]) / 2, 86, "msw", { font: FONT_NUM, size: 8.5, weight: "800", fontStyle: "italic" });
+        addText(g, (C.t1_v[2] + C.t1_v[3]) / 2, 86, "fsw", { font: FONT_NUM, size: 8.5, weight: "800" });
+
+        createEl("rect", { x: C.t1_v[3], y: 35, width: C.t1_v[19] - C.t1_v[3], height: 69, fill: "#ffffff", stroke: COL_DARK, "stroke-width": 1.1 }, g);
+        createEl("rect", { x: C.t1_v[4], y: 35, width: 22, height: 69, fill: COL_RED, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+        addText(g, C.t1_v[4] + 11, 70, "00", { size: 10.5, weight: "800", fill: "#ffffff" });
+        addText(g, C.t1_v[5] + 35, 62, "MAXIMUM", { size: 8.2, weight: "800" });
+        addText(g, C.t1_v[5] + 35, 76, "NO-STOP TIME", { size: 8.2, weight: "800" });
+
+        addText(g, C.t1_v[13] + 6, 62, "DIVE TIME REQUIRING DECOMPRESSION – Top", { size: 7.8, weight: "800" });
+        addText(g, C.t1_v[13] + 6, 76, "MINUTES REQUIRED AT 20 fsw STOP (6.1 msw) – Bottom", { size: 7.5, weight: "700" });
+
+        createEl("rect", { x: C.t1_v[18], y: 35, width: 22, height: 34.5, fill: "#ffffff", stroke: COL_DARK, "stroke-width": 0.9 }, g);
+        createEl("rect", { x: C.t1_v[18], y: 69.5, width: 22, height: 34.5, fill: COL_DARK, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+        addText(g, C.t1_v[18] + 11, 52, "00", { size: 9, weight: "800", fill: COL_RED_TEXT });
+        addText(g, C.t1_v[18] + 11, 86.5, "00", { size: 9, weight: "800", fill: "#ffffff" });
+
+        // --- TABLE 1 CELLS (10 depth rows) ---
+        for (let r = 0; r < NUM_DEPTHS; r++) {
+          const y1 = C.t1_h[r], y2 = C.t1_h[r + 1], rh = y2 - y1, ym = (y1 + y2) / 2;
+          const [po2, msw, fsw, warn] = DEPTHS[r];
+          const rowBg = warn ? COL_YELLOW : (r % 2 === 0 ? COL_MINT : "#ffffff");
+
+          createEl("rect", { x: C.t1_v[0], y: y1, width: C.t1_v[1] - C.t1_v[0], height: rh, fill: rowBg, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+          addText(g, (C.t1_v[0] + C.t1_v[1]) / 2, ym, po2.toFixed(2), { size: 9.2, weight: "800", fill: COL_RED_TEXT });
+
+          createEl("rect", { x: C.t1_v[1], y: y1, width: C.t1_v[2] - C.t1_v[1], height: rh, fill: rowBg, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+          addText(g, (C.t1_v[1] + C.t1_v[2]) / 2, ym, msw.toFixed(1), { size: 9.2, weight: "800", fill: COL_DARK, fontStyle: "italic" });
+
+          createEl("rect", { x: C.t1_v[2], y: y1, width: C.t1_v[3] - C.t1_v[2], height: rh, fill: rowBg, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+          addText(g, (C.t1_v[2] + C.t1_v[3]) / 2, ym, String(fsw), { size: 9.6, weight: "800", fill: COL_DARK });
+
+          for (let c = 0; c < 16; c++) {
+            const x1 = C.t1_v[c + 3], x2 = C.t1_v[c + 4], cw = x2 - x1, xm = (x1 + x2) / 2;
+            const val = T1[r][c];
+            if (!val) {
+              createEl("rect", { x: x1, y: y1, width: cw, height: rh, fill: COL_GRAY, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+            } else if (val[0] === "ndl") {
+              createEl("rect", { x: x1, y: y1, width: cw, height: rh, fill: rowBg, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+              addText(g, xm, ym, String(val[1]), { size: val[1] >= 100 ? 8.6 : 9.4, weight: "700", fill: COL_DARK });
+            } else if (val[0] === "max_ndl") {
+              createEl("rect", { x: x1, y: y1, width: cw, height: rh, fill: COL_RED, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+              addText(g, xm, ym, String(val[1]), { size: val[1] >= 100 ? 8.6 : 9.4, weight: "800", fill: "#ffffff" });
+            } else if (val[0] === "deco") {
+              const halfH = rh / 2;
+              const topBg = warn ? COL_YELLOW : "#ffffff";
+              createEl("rect", { x: x1, y: y1, width: cw, height: halfH, fill: topBg, stroke: COL_DARK, "stroke-width": 0.85 }, g);
+              createEl("rect", { x: x1, y: y1 + halfH, width: cw, height: rh - halfH, fill: COL_DARK, stroke: COL_DARK, "stroke-width": 0.85 }, g);
+              addText(g, xm, y1 + halfH * 0.52, String(val[1]), { size: val[1] >= 100 ? 7.6 : 8.2, weight: "800", fill: COL_RED_TEXT });
+              addText(g, xm, y1 + halfH + (rh - halfH) * 0.52, String(val[2]), { size: 8.2, weight: "700", fill: "#ffffff" });
+            }
+          }
+        }
+        createEl("rect", {
+          x: C.t1_v[0], y: C.t1_h[0], width: C.t1_v[19] - C.t1_v[0], height: C.t1_h[NUM_DEPTHS] - C.t1_h[0],
+          fill: "none", stroke: COL_DARK, "stroke-width": 1.4,
+        }, g);
+
+        // Right Vertical Title for 表一
+        const t1TitleX = 934, t1TitleY = (C.t1_h[0] + C.t1_h[NUM_DEPTHS]) / 2;
+        addText(g, t1TitleX, t1TitleY, "表一　潛水時間與潛後餘氮等級表", {
+          font: FONT_ZH, size: 17.5, weight: "800", fill: COL_RED_TEXT,
+          transform: `rotate(-90, ${t1TitleX}, ${t1TitleY})`, letterSpacing: "1.2",
+        });
+
+        // --- DIAGONAL CONNECTOR LINES (10 depth rows -> 10 depth cols) ---
+        for (let r = 0; r < NUM_DEPTHS; r++) {
+          const startX = C.t1_v[0];
+          const startY = (C.t1_h[r] + C.t1_h[r + 1]) / 2;
+          const targetX = (C.t3_v[r] + C.t3_v[r + 1]) / 2;
+          const bendX = startX - 58;
+          const diagDx = bendX - targetX;
+          const elbowY = Math.min(360, startY + diagDx * 0.90);
+
+          const pathD = `M${startX},${startY} L${bendX},${startY} L${targetX},${elbowY} L${targetX},${C.t3_hdr_top}`;
+          createEl("path", { d: pathD, fill: "none", stroke: COL_BLUE_LINE, "stroke-width": 0.9 }, g);
+
+          const t = 0.56;
+          const ax = bendX + (targetX - bendX) * t;
+          const ay = startY + (elbowY - startY) * t;
+          const axPrev = bendX + (targetX - bendX) * (t - 0.05);
+          const ayPrev = startY + (elbowY - startY) * (t - 0.05);
+          createEl("line", {
+            x1: ax, y1: ay, x2: axPrev, y2: ayPrev,
+            stroke: COL_BLUE_LINE, "stroke-width": 1.1, "marker-end": "url(#n36ArrowBlue)",
+          }, g);
+        }
+
+        // --- A..Z LETTERS & DOWNWARD ARROWS (Between Table 1 and Table 2) ---
+        for (let c = 0; c < 16; c++) {
+          const xm = (C.t2_v[c] + C.t2_v[c + 1]) / 2;
+          addText(g, xm, 336, GROUPS[c], { size: 11.5, weight: "800", fill: COL_DARK });
+          createEl("line", {
+            x1: xm, y1: 345, x2: xm, y2: 416,
+            stroke: COL_BLUE_LINE, "stroke-width": 1.2, "marker-end": "url(#n36ArrowBlue)",
+          }, g);
+        }
+
+        // --- TABLE 2 ---
+        for (let r = 0; r < 16; r++) {
+          const y1 = C.t2_h[r], y2 = C.t2_h[r + 1], rh = y2 - y1, ym = (y1 + y2) / 2;
+          const firstX = C.t2_v[r];
+          const rowBg = r % 2 === 0 ? COL_MINT : "#ffffff";
+
+          createEl("line", {
+            x1: firstX, y1: ym, x2: C.t3_grp_right + 5, y2: ym,
+            stroke: COL_BLUE_LINE, "stroke-width": 0.9, "marker-end": "url(#n36ArrowBlue)",
+          }, g);
+
+          for (let c = r; c < 16; c++) {
+            const x1 = C.t2_v[c], x2 = C.t2_v[c + 1], cw = x2 - x1, xm = (x1 + x2) / 2;
+            const interval = T2[r][c];
+            createEl("rect", { x: x1, y: y1, width: cw, height: rh, fill: rowBg, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+            if (interval) {
+              addText(g, xm, y1 + rh * 0.28, interval[0], { size: interval[0].length >= 5 ? 6.5 : 7.0, weight: "700", fill: COL_DARK });
+              addText(g, xm, y1 + rh * 0.74, interval[1], { size: interval[1].length >= 5 ? 6.5 : 7.0, weight: "600", fill: COL_DARK });
+            }
+          }
+        }
+
+        const t2TitleX = 934, t2TitleY = (C.t2_h[0] + C.t2_h[16]) / 2;
+        addText(g, t2TitleX, t2TitleY, "表二　水面休息時間餘氮等級修正表", {
+          font: FONT_ZH, size: 17.5, weight: "800", fill: COL_RED_TEXT,
+          transform: `rotate(-90, ${t2TitleX}, ${t2TitleY})`, letterSpacing: "1.2",
+        });
+
+        // --- BIG RED CIRCLE "36" ---
+        createEl("circle", { cx: 478, cy: 676, r: 53, fill: "#ee1c25" }, g);
+        addText(g, 478, 678, "36", {
+          font: FONT_NUM, size: 44, weight: "600", fill: "#ffffff", letterSpacing: "1",
+        });
+
+        // --- TABLE 3 LEFT VERTICAL TITLES & LEGEND ---
+        const t3TitleX = 28, t3TitleY = 590;
+        addText(g, t3TitleX, t3TitleY, "表三　重複潛水餘氮時間表", {
+          font: FONT_ZH, size: 17, weight: "800", fill: COL_RED_TEXT,
+          transform: `rotate(-90, ${t3TitleX}, ${t3TitleY})`, letterSpacing: "1",
+        });
+        addText(g, 56, 540, "上行紅字為餘氮等量深度時間，", {
+          font: FONT_ZH, size: 12.2, weight: "700", fill: COL_RED_TEXT,
+          transform: "rotate(-90, 56, 540)",
+        });
+        addText(g, 72, 540, "下行黑字為重複潛水休息後最大", {
+          font: FONT_ZH, size: 12.2, weight: "700", fill: COL_DARK,
+          transform: "rotate(-90, 72, 540)",
+        });
+        addText(g, 88, 608, "無減壓時間。", {
+          font: FONT_ZH, size: 12.2, weight: "700", fill: COL_DARK,
+          transform: "rotate(-90, 88, 608)",
+        });
+        createEl("rect", { x: 46, y: 668, width: 28, height: 24, fill: "#ffffff", stroke: COL_DARK, "stroke-width": 1.1 }, g);
+        addText(g, 60, 674.5, "00", { size: 9.5, weight: "800", fill: COL_RED_TEXT, transform: "rotate(-90, 60, 674.5)" });
+        addText(g, 60, 686, "00", { size: 9.5, weight: "800", fill: COL_DARK, transform: "rotate(-90, 60, 686)" });
+
+        // --- TABLE 3 HEADERS (10 depth cols) ---
+        createEl("rect", { x: 100, y: 370, width: 28, height: 16, fill: "#ffffff", stroke: COL_DARK, "stroke-width": 0.9 }, g);
+        createEl("rect", { x: 100, y: 386, width: 28, height: 17, fill: "#ffffff", stroke: COL_DARK, "stroke-width": 0.9 }, g);
+        createEl("rect", { x: 100, y: 403, width: 28, height: 17, fill: "#ffffff", stroke: COL_DARK, "stroke-width": 0.9 }, g);
+        addText(g, 114, 378, "PO₂", { size: 8, weight: "800", fill: COL_DARK });
+        addText(g, 114, 394.5, "msw", { size: 7.5, weight: "800", fill: COL_DARK, fontStyle: "italic" });
+        addText(g, 114, 411.5, "fsw", { size: 7.5, weight: "800", fill: COL_DARK });
+
+        for (let c = 0; c < NUM_DEPTHS; c++) {
+          const x1 = C.t3_v[c], x2 = C.t3_v[c + 1], cw = x2 - x1, xm = (x1 + x2) / 2;
+          const [po2, msw, fsw, warn] = DEPTHS[c];
+          const colBg = warn ? COL_YELLOW : (c % 2 === 0 ? COL_MINT : "#ffffff");
+
+          createEl("rect", { x: x1, y: 370, width: cw, height: 16, fill: colBg, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+          addText(g, xm, 378, po2.toFixed(2), { size: 7.6, weight: "800", fill: COL_RED_TEXT });
+
+          createEl("rect", { x: x1, y: 386, width: cw, height: 17, fill: colBg, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+          addText(g, xm, 394.5, msw.toFixed(1), { size: 7.6, weight: "800", fill: COL_DARK, fontStyle: "italic" });
+
+          createEl("rect", { x: x1, y: 403, width: cw, height: 17, fill: colBg, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+          addText(g, xm, 411.5, String(fsw), { size: fsw >= 100 ? 7.8 : 8.2, weight: "800", fill: COL_DARK });
+        }
+
+        createEl("rect", { x: C.t3_v[NUM_DEPTHS], y: 386, width: C.t3_grp_right - C.t3_v[NUM_DEPTHS], height: 34, fill: "#ffffff", stroke: COL_DARK, "stroke-width": 1.0 }, g);
+        addText(g, (C.t3_v[NUM_DEPTHS] + C.t3_grp_right) / 2, 398, "GROUP", { size: 6.8, weight: "800" });
+        addText(g, (C.t3_v[NUM_DEPTHS] + C.t3_grp_right) / 2, 409, "LETTER", { size: 6.8, weight: "800" });
+
+        createEl("rect", { x: 100, y: C.t3_h[0], width: 28, height: C.t3_h[16] - C.t3_h[0], fill: "#ffffff", stroke: COL_DARK, "stroke-width": 0.9 }, g);
+        const ny = (C.t3_h[0] + C.t3_h[16]) / 2;
+        addText(g, 109, ny, "REPETITIVE DIVES SHALLOWER THAN 40 fsw (12.3 msw)", {
+          size: 7.2, weight: "700", fill: COL_DARK, transform: `rotate(-90, 109, ${ny})`,
+        });
+        addText(g, 119, ny, "MUST USE THE 40 fsw (12.3 msw) REPETITIVE SCHEDULE", {
+          size: 7.2, weight: "700", fill: COL_DARK, transform: `rotate(-90, 119, ${ny})`,
+        });
+
+        // --- TABLE 3 CELLS + GROUP LETTER COLUMN ---
+        for (let r = 0; r < 16; r++) {
+          const y1 = C.t3_h[r], y2 = C.t3_h[r + 1], rh = y2 - y1, ym = (y1 + y2) / 2;
+          for (let c = 0; c < NUM_DEPTHS; c++) {
+            const x1 = C.t3_v[c], x2 = C.t3_v[c + 1], cw = x2 - x1, xm = (x1 + x2) / 2;
+            const entry = T3[r][c];
+            const warn = DEPTHS[c][3];
+            if (!entry) {
+              createEl("rect", { x: x1, y: y1, width: cw, height: rh, fill: COL_GRAY, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+            } else {
+              const colBg = warn ? COL_YELLOW : (c % 2 === 0 ? COL_MINT : "#ffffff");
+              createEl("rect", { x: x1, y: y1, width: cw, height: rh, fill: colBg, stroke: COL_DARK, "stroke-width": 0.9 }, g);
+              addText(g, xm, y1 + rh * 0.28, String(entry[0]), { size: entry[0] >= 100 ? 7.2 : 7.8, weight: "800", fill: COL_RED_TEXT });
+              addText(g, xm, y1 + rh * 0.74, String(entry[1]), { size: entry[1] >= 100 ? 7.2 : 7.8, weight: "800", fill: COL_DARK });
+            }
+          }
+
+          const gx1 = C.t3_v[NUM_DEPTHS], gw = C.t3_grp_right - gx1;
+          createEl("rect", { x: gx1, y: y1, width: gw, height: rh, fill: "#ffffff", stroke: COL_DARK, "stroke-width": 0.9 }, g);
+          addText(g, gx1 + gw / 2, ym + 0.5, GROUPS[r], { size: 11.5, weight: "800", fill: COL_DARK });
+        }
+        createEl("rect", {
+          x: C.t3_v[0], y: C.t3_h[0], width: C.t3_v[NUM_DEPTHS] - C.t3_v[0], height: C.t3_h[16] - C.t3_h[0],
+          fill: "none", stroke: COL_DARK, "stroke-width": 1.3,
+        }, g);
+      }
+
+      function hitTest(x, y) {
+        if (x >= C.t1_v[0] && x < C.t1_v[19] && y >= C.t1_h[0] && y < C.t1_h[NUM_DEPTHS]) {
+          const r = findIndex(C.t1_h, y);
+          const colAll = findIndex(C.t1_v, x);
+          if (r !== -1 && colAll !== -1) {
+            return { table: 1, r, c: colAll - 3, isDepthHeader: colAll < 3, colAll };
+          }
+        }
+        if (x >= C.t2_v[0] && x < C.t2_v[16] && y >= C.t2_h[0] && y < C.t2_h[16]) {
+          const r = findIndex(C.t2_h, y);
+          const c = findIndex(C.t2_v, x);
+          if (r !== -1 && c !== -1 && r <= c) return { table: 2, r, c };
+        }
+        if (x >= C.t3_v[0] && x < C.t3_grp_right && y >= C.t3_h[0] && y < C.t3_h[16]) {
+          const r = findIndex(C.t3_h, y);
+          if (r !== -1) {
+            if (x >= C.t3_v[NUM_DEPTHS]) return { table: 3, r, c: -1, isGroupHeader: true };
+            const c = findIndex(C.t3_v, x);
+            if (c !== -1) return { table: 3, r, c, isGroupHeader: false };
+          }
+        }
+        if (x >= C.t2_v[0] && x < C.t2_v[16] && y >= C.az_top && y < C.az_bottom) {
+          const c = findIndex(C.t2_v, x);
+          if (c !== -1) return { table: "az", c };
+        }
+        return null;
+      }
+
+      function renderHit(hit, isPinned, updateHud = true) {
+        layerHighlight.innerHTML = "";
+        layerOutline.innerHTML = "";
+        if (!hit) {
+          if (updateHud) {
+            hudMain.innerHTML =
+              '<span class="hud-pill pill-idle">待命（高氧 36% 無減壓潛水表）</span>' +
+              '<span>將滑鼠移至「表一」、「表二」或「表三」上即可顯示十字藍底；黃底深度列代表超過 NOAA 1.40 PO₂ 限制。</span>';
+          }
+          return;
+        }
+
+        const crossLink = chkCrossLink.checked;
+        const outlineCls = isPinned ? "hl-outline pinned" : "hl-outline";
+        const pinTag = isPinned ? '<span class="hud-pill pill-pin">已鎖定</span>' : "";
+        let html = "";
+
+        if (hit.table === 1) {
+          const { r, c, isDepthHeader, colAll } = hit;
+          const y1 = C.t1_h[r], y2 = C.t1_h[r + 1];
+          const [po2, msw, fsw, warn] = DEPTHS[r];
+          const warnPill = warn ? '<span class="hud-pill pill-po2-warn">超過 NOAA 1.40 PO₂ 限制</span>' : "";
+
+          addHlRect(layerHighlight, C.t1_v[0], y1, C.t1_v[19] - C.t1_v[0], y2 - y1, "hl-band");
+
+          if (isDepthHeader) {
+            const x1 = C.t1_v[colAll], x2 = C.t1_v[colAll + 1];
+            addHlRect(layerHighlight, x1, C.t1_h[0], x2 - x1, C.t1_h[NUM_DEPTHS] - C.t1_h[0], "hl-band");
+            addHlRect(layerHighlight, x1, y1, x2 - x1, y2 - y1, "hl-cell");
+            addHlRect(layerOutline, x1, y1, x2 - x1, y2 - y1, outlineCls);
+            if (crossLink) {
+              const t3x1 = C.t3_v[r], t3x2 = C.t3_v[r + 1];
+              addHlRect(layerHighlight, t3x1, C.t3_hdr_top, t3x2 - t3x1, C.t3_h[16] - C.t3_hdr_top, "hl-link");
+            }
+            const maxNdl = T1[r].find(v => v && v[0] === "max_ndl")[1];
+            html = pinTag + '<span class="hud-pill pill-t1">高氧36% 表一</span>' +
+              `<span>PO₂ <strong>${po2.toFixed(2)}</strong> ｜ 深度 <strong>${msw.toFixed(1)} msw (${fsw} fsw)</strong> ｜ 最大無減壓限制 <strong>${maxNdl} 分鐘</strong></span>` + warnPill;
+          } else {
+            const x1 = C.t1_v[c + 3], x2 = C.t1_v[c + 4];
+            const grp = GROUPS[c];
+            addHlRect(layerHighlight, x1, C.t1_h[0], x2 - x1, C.t1_h[NUM_DEPTHS] - C.t1_h[0], "hl-band");
+            addHlRect(layerHighlight, C.t2_v[c], C.az_top, C.t2_v[c + 1] - C.t2_v[c], C.az_bottom - C.az_top, "hl-band");
+            addHlRect(layerHighlight, x1, y1, x2 - x1, y2 - y1, "hl-cell");
+            addHlRect(layerOutline, x1, y1, x2 - x1, y2 - y1, outlineCls);
+            if (crossLink) {
+              addHlRect(layerHighlight, C.t2_v[c], C.t2_h[0], C.t2_v[c + 1] - C.t2_v[c], C.t2_h[c + 1] - C.t2_h[0], "hl-link");
+            }
+            const val = T1[r][c];
+            let detail = "";
+            if (!val) detail = '<span class="hud-pill pill-idle">灰底（未列入本表）</span>';
+            else if (val[0] === "ndl") detail = `<span>滯底時間 <strong>≤ ${val[1]} 分鐘</strong>（無減壓）</span>`;
+            else if (val[0] === "max_ndl") detail = `<span class="hud-pill pill-ndl">最大無減壓限制 ${val[1]} 分鐘</span>`;
+            else if (val[0] === "deco") detail = `<span class="hud-pill pill-deco">需減壓：潛水 ${val[1]} 分 ／ 6.1m 停留 ${val[2]} 分</span>`;
+
+            html = pinTag + '<span class="hud-pill pill-t1">高氧36% 表一</span>' +
+              `<span>PO₂ <strong>${po2.toFixed(2)}</strong> ｜ <strong>${msw.toFixed(1)} msw (${fsw} fsw)</strong> ｜ 餘氮等級 <strong>${grp}</strong> ｜</span>` +
+              detail + warnPill;
+          }
+        } else if (hit.table === 2) {
+          const { r, c } = hit;
+          const x1 = C.t2_v[c], x2 = C.t2_v[c + 1];
+          const y1 = C.t2_h[r], y2 = C.t2_h[r + 1];
+          const fromGrp = GROUPS[c], toGrp = GROUPS[r], interval = T2[r][c];
+
+          addHlRect(layerHighlight, x1, C.az_top, x2 - x1, C.t2_h[c + 1] - C.az_top, "hl-band");
+          addHlRect(layerHighlight, C.t3_v[NUM_DEPTHS], y1, C.t2_v[16] - C.t3_v[NUM_DEPTHS], y2 - y1, "hl-band");
+          addHlRect(layerHighlight, x1, y1, x2 - x1, y2 - y1, "hl-cell");
+          addHlRect(layerOutline, x1, y1, x2 - x1, y2 - y1, outlineCls);
+          if (crossLink) {
+            addHlRect(layerHighlight, C.t1_v[c + 3], C.t1_h[0], C.t1_v[c + 4] - C.t1_v[c + 3], C.t1_h[NUM_DEPTHS] - C.t1_h[0], "hl-link");
+            addHlRect(layerHighlight, C.t3_v[0], C.t3_h[r], C.t3_v[NUM_DEPTHS] - C.t3_v[0], C.t3_h[r + 1] - C.t3_h[r], "hl-link");
+          }
+          html = pinTag + '<span class="hud-pill pill-t2">高氧36% 表二</span>' +
+            `<span>潛後等級 <strong>${fromGrp}</strong> → 水面休息時間 <strong>${interval[1]} ～ ${interval[0]}</strong> → 修正後重複組字母 <strong>◀ ${toGrp}</strong></span>`;
+        } else if (hit.table === 3) {
+          const { r, c, isGroupHeader } = hit;
+          const y1 = C.t3_h[r], y2 = C.t3_h[r + 1];
+          const grp = GROUPS[r];
+          addHlRect(layerHighlight, C.t3_v[0], y1, C.t3_grp_right - C.t3_v[0], y2 - y1, "hl-band");
+
+          if (isGroupHeader) {
+            addHlRect(layerHighlight, C.t3_v[NUM_DEPTHS], C.t3_h[0], C.t3_grp_right - C.t3_v[NUM_DEPTHS], C.t3_h[16] - C.t3_h[0], "hl-band");
+            addHlRect(layerHighlight, C.t3_v[NUM_DEPTHS], y1, C.t3_grp_right - C.t3_v[NUM_DEPTHS], y2 - y1, "hl-cell");
+            addHlRect(layerOutline, C.t3_v[NUM_DEPTHS], y1, C.t3_grp_right - C.t3_v[NUM_DEPTHS], y2 - y1, outlineCls);
+            if (crossLink) {
+              addHlRect(layerHighlight, C.t3_grp_right, C.t2_h[r], C.t2_v[16] - C.t3_grp_right, C.t2_h[r + 1] - C.t2_h[r], "hl-link");
+            }
+            html = pinTag + '<span class="hud-pill pill-t3">高氧36% 表三</span>' +
+              `<span>重複組字母 <strong>◀ ${grp}</strong> ｜ 向左對應下次計畫潛水深度欄即可讀取 RNT / AMDT</span>`;
+          } else {
+            const x1 = C.t3_v[c], x2 = C.t3_v[c + 1];
+            const [po2, msw, fsw, warn] = DEPTHS[c];
+            const entry = T3[r][c];
+            const warnPill = warn ? '<span class="hud-pill pill-po2-warn">超過 NOAA 1.40 PO₂</span>' : "";
+            addHlRect(layerHighlight, x1, C.t3_hdr_top, x2 - x1, C.t3_h[16] - C.t3_hdr_top, "hl-band");
+            addHlRect(layerHighlight, x1, y1, x2 - x1, y2 - y1, "hl-cell");
+            addHlRect(layerOutline, x1, y1, x2 - x1, y2 - y1, outlineCls);
+            if (crossLink) {
+              addHlRect(layerHighlight, C.t3_grp_right, C.t2_h[r], C.t2_v[16] - C.t3_grp_right, C.t2_h[r + 1] - C.t2_h[r], "hl-link");
+              addHlRect(layerHighlight, C.t1_v[0], C.t1_h[c], C.t1_v[19] - C.t1_v[0], C.t1_h[c + 1] - C.t1_h[c], "hl-link");
+            }
+            const detail = !entry
+              ? '<span class="hud-pill pill-idle">灰底（超出該深度無減壓限制）</span>'
+              : `<span>餘氮時間 RNT <strong style="color:#c0392b;">${entry[0]} 分</strong> ／ 休息後最大無減壓時間 AMDT <strong>${entry[1]} 分</strong></span>`;
+            html = pinTag + '<span class="hud-pill pill-t3">高氧36% 表三</span>' +
+              `<span>餘氮等級 <strong>${grp}</strong> ｜ PO₂ <strong>${po2.toFixed(2)}</strong> ｜ <strong>${msw.toFixed(1)} msw (${fsw} fsw)</strong> ｜</span>` +
+              detail + warnPill;
+          }
+        } else if (hit.table === "az") {
+          const { c } = hit;
+          const grp = GROUPS[c];
+          addHlRect(layerHighlight, C.t1_v[c + 3], C.t1_h[0], C.t1_v[c + 4] - C.t1_v[c + 3], C.t1_h[NUM_DEPTHS] - C.t1_h[0], "hl-link");
+          addHlRect(layerHighlight, C.t2_v[c], C.az_top, C.t2_v[c + 1] - C.t2_v[c], C.az_bottom - C.az_top, "hl-cell");
+          addHlRect(layerHighlight, C.t2_v[c], C.t2_h[0], C.t2_v[c + 1] - C.t2_v[c], C.t2_h[c + 1] - C.t2_h[0], "hl-band");
+          addHlRect(layerOutline, C.t2_v[c], C.az_top, C.t2_v[c + 1] - C.t2_v[c], C.az_bottom - C.az_top, outlineCls);
+          html = pinTag + '<span class="hud-pill pill-t2">高氧36% 餘氮等級</span>' +
+            `<span>等級 <strong>${grp}</strong> ｜ 向下進入表二依水面休息時間降階</span>`;
+        }
+
+        if (updateHud) hudMain.innerHTML = html;
+      }
+
+      buildVector();
+      return { id: "n36", C, card, svg, state, hitTest, renderHit };
+    })();
+
     // =========================================================================
     // CONTROLLER: Switcher, Independent Zoom, Pinning & Event Wiring
     // =========================================================================
-    const modules = { air: airModule, n32: n32Module };
+    const modules = { air: airModule, n32: n32Module, n36: n36Module };
     let activeMod = airModule;
 
     function getSvgPoint(mod, evt) {
@@ -1737,17 +2232,24 @@
       activeMod = nextMod;
       activeMod.card.classList.remove("is-hidden");
 
+      const isAir = targetId === "air";
       const isN32 = targetId === "n32";
+      const isN36 = targetId === "n36";
       topbar.classList.toggle("mode-n32", isN32);
-      btnTabAir.classList.toggle("active-air", !isN32);
-      btnTabAir.setAttribute("aria-selected", String(!isN32));
-      btnTabN32.classList.toggle("active-n32", isN32);
-      btnTabN32.setAttribute("aria-selected", String(isN32));
+      topbar.classList.toggle("mode-n36", isN36);
+      selTableMode.value = targetId;
+      selTableMode.classList.toggle("mode-air", isAir);
+      selTableMode.classList.toggle("mode-n32", isN32);
+      selTableMode.classList.toggle("mode-n36", isN36);
 
       if (isN32) {
         brandBadge.textContent = "CMAS EAN32";
         brandTitle.textContent = "高氧32% 無減壓潛水表";
         pageFooter.textContent = "CMAS 高氧32% 無減壓潛水表（僅適用於 32% 氧及 68% 氮的混合氣）｜警告：即使嚴格遵守這些表格，也不能保證避免減壓，需保守的使用與遵守建議事項。";
+      } else if (isN36) {
+        brandBadge.textContent = "CMAS EAN36";
+        brandTitle.textContent = "高氧36% 無減壓潛水表";
+        pageFooter.textContent = "CMAS 高氧36% 無減壓潛水表（僅適用於 36% 氧及 64% 氮的混合氣）｜警告：即使嚴格遵守這些表格，也不能保證避免減壓，需保守的使用與遵守建議事項。";
       } else {
         brandBadge.textContent = "CMAS";
         brandTitle.textContent = "空氣潛水時間與潛後餘氮等級表";
@@ -1763,11 +2265,10 @@
       activeMod.renderHit(activeMod.state.pinnedHit || activeMod.state.currentHit, Boolean(activeMod.state.pinnedHit), true);
     }
 
-    btnTabAir.addEventListener("click", () => switchTable("air"));
-    btnTabN32.addEventListener("click", () => switchTable("n32"));
+    selTableMode.addEventListener("change", e => switchTable(e.target.value));
 
     // Wire independent pointer/click events for each module
-    [airModule, n32Module].forEach(mod => {
+    [airModule, n32Module, n36Module].forEach(mod => {
       mod.svg.addEventListener("pointermove", evt => {
         if (mod !== activeMod) return;
         const { x, y } = getSvgPoint(mod, evt);
@@ -1890,6 +2391,7 @@
     // Initial fit for both tables
     applyFitZoom(airModule);
     applyFitZoom(n32Module);
+    applyFitZoom(n36Module);
     syncZoomUI(activeMod);
     activeMod.renderHit(null, false, true);
   </script>
